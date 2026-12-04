@@ -4,6 +4,9 @@ import styled from "styled-components";
 import LanguageToggle from "./LanguageToggle";
 import { useLanguage } from "../context/LanguageContext";
 
+const CV_FILE_NAME = "Andrian Dwi Saputra · Full-Stack & AI Engineer.pdf";
+const CV_HREF = `/pdf/${encodeURI(CV_FILE_NAME)}`;
+
 export default function Navbar({ isVisible = true }: { isVisible?: boolean }) {
   const { t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -65,7 +68,7 @@ export default function Navbar({ isVisible = true }: { isVisible?: boolean }) {
               
               {/* Download CV Action — hidden on small screens */}
               <StyledWrapper className="hidden sm:block">
-                <a href="/resume.pdf" download className="btn-53">
+                <a href={CV_HREF} download={CV_FILE_NAME} className="btn-53">
                   <div className="original">{t("navResume")}</div>
                   <div className="letters">
                     <span>C</span>
@@ -144,8 +147,9 @@ export default function Navbar({ isVisible = true }: { isVisible?: boolean }) {
                 ))}
                 {/* Download CV on mobile */}
                 <motion.a
-                  href="/resume.pdf"
-                  download
+                  href={CV_HREF}
+                  download={CV_FILE_NAME}
+                  onClick={() => setMobileOpen(false)}
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: navLinks.length * 0.06, duration: 0.3 }}
