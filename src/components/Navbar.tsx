@@ -155,7 +155,7 @@ export default function Navbar({ isVisible = true }: { isVisible?: boolean }) {
                   transition={{ delay: navLinks.length * 0.06, duration: 0.3 }}
                   className="px-4 py-3 text-[15px] font-medium text-brand hover:text-white hover:bg-white/5 rounded-xl transition-colors sm:hidden"
                 >
-                  📄 {t("navResume")}
+                  {t("navResume")}
                 </motion.a>
               </motion.div>
             )}
